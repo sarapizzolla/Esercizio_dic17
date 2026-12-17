@@ -19,12 +19,12 @@ public class Pubblicazione {
 		 boolean ancora = true;
 		 
 		 do {
-			 if (nome.length() >= 3) {
-				 this.nome = nome;
+			 if (nome.trim().length() >= 3) {
+				 this.nome = nome.trim();
 				 ancora = false;
 			 } else {
 				 System.out.println("Il nome deve essere almeno di 3 caratteri");
-				 System.out.print("Inserisci il nome");
+				 System.out.print("Inserisci il nome: ");
 				 nome = inputTesti.nextLine();
 			 }
 		 } while (ancora);
@@ -43,8 +43,8 @@ public class Pubblicazione {
 				this.ricevute = ricevute;
 					ancora = false;
 			} else {
-				System.out.println("Le copie delle ricevute devono essere almeno 1");
-				System.out.print("Inserisci le copie rivecute");
+				System.out.println("Le copie ricevute devono essere almeno 1");
+				System.out.print("Inserisci le copie ricevute: ");
 				ricevute = inputNumeri.nextInt();
 				
 			}
@@ -64,7 +64,7 @@ public class Pubblicazione {
 				ancora = false;
 			} else {
 				System.out.println("Il prezzo deve essere maggiore di 0 euro");
-				System.out.print("Inserisci il prezzo");
+				System.out.print("Inserisci il prezzo: ");
 				prezzo = inputNumeri.nextDouble();
 			}
 		} while (ancora);
@@ -84,7 +84,7 @@ public class Pubblicazione {
 				ancora = false;
 			} else {
 				System.out.println("L'aggio deve essere tra il 5% e il 20%");
-				System.out.print("Inserisci l'aggio");
+				System.out.print("Inserisci l'aggio: ");
 				aggio = inputNumeri.nextDouble();
 			}
 		} while (ancora);
@@ -125,4 +125,3 @@ public class Pubblicazione {
 		return getVendute() * getPrezzo() * getAggio() / 100;
 	}
 }
-

@@ -19,16 +19,16 @@ public class PubblicazioneTest {
 			Pubblicazione nuova = new Pubblicazione();
 			
 			System.out.print("Inserisci il nome della pubblicazione (almeno 3 caratteri)");
-			nuova.setNome(inputTesti.nextLine());
+			nuova.setNome(inputTesti.nextLine().trim());
 			
 			System.out.print("Inserisci le copie ricevute (almeno 1): ");
 			nuova.setRicevute(inputNumeri.nextInt());
 			
-			System.out.print("Inserisci il prezzo di copertina");
+			System.out.print("Inserisci il prezzo di copertina: ");
 			nuova.setPrezzo(inputNumeri.nextDouble());
 			
-			System.out.print("Inserisci l'aggio (tra il 5% e il 20%");
-			nuova.setAggio(inputNumeri.nextInt());
+			System.out.print("Inserisci l'aggio (tra il 5% e il 20%): ");
+			nuova.setAggio(inputNumeri.nextDouble());
 			
 			System.out.print("Inserisci il numero di copie vendute (al massimo " + nuova.getRicevute() + "): " );
 			nuova.setVendute(inputNumeri.nextInt());
@@ -37,23 +37,23 @@ public class PubblicazioneTest {
 			
 			System.out.print("Vuoi inserire un' altra pubblicazione? (S/N)");
 			
-			if(!inputTesti.nextLine().equals("S")) {
+			if(!inputTesti.nextLine().toUpperCase().equals("S")) {
 				ancora = false;
 			}
 		} while (ancora);
 		
 			//riepilogo di chiusura
-		System.out.println("---RIEPILOGO DELLA GIORNATA---");
+		System.out.println("--- RIEPILOGO DELLA GIORNATA ---");
 		
 		for (Pubblicazione p: pubblicazioni) {
+			System.out.println(p.getNome() + " ricevute " + p.getRicevute() + ", vendute " + p.getVendute() + ", da rendere " + p.getResi());
+			guadagnoTotale += p.getGuadagno(); //aggiorno il totale con il guadagno
+		}
 			System.out.println("Guadadno netto complessivo: " + Math.round(100*guadagnoTotale)/100.0+ " euro");
 			System.out.println("Arrivederci! :) ");
 			inputTesti.close();
 			inputNumeri.close();
-			System.exit(0);
-			
-		}
-		
+			System.exit(0);	
 	} 
 
 }
