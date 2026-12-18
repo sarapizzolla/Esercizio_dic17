@@ -124,4 +124,14 @@ public class Pubblicazione {
 		//guadagno dell'edicolante : copie vendute per l'aggio su ogni copia 
 		return getVendute() * getPrezzo() * getAggio() / 100;
 	}
+	
+	public void display() { 
+		System.out.println("Nome: " + getNome());
+		System.out.println("copie ricevute: " + getRicevute());
+		System.out.println("Prezzo di copertina: " + getPrezzo() + " euro");
+		System.out.println("Aggio: " + getAggio() + "%");
+		System.out.println("Copie vendute: " + getVendute());
+		System.out.println("Copie da rendere: " + getResi());
+		
+	}
 }
