@@ -10,7 +10,6 @@ public class PubblicazioneTest {
 		Scanner inputNumeri = new Scanner(System.in); //Scanner per i numeri 
 		ArrayList<Pubblicazione> pubblicazioni = new ArrayList<Pubblicazione>(); //pubblicazioni dell'edicola
 		boolean ancora = true; //controllo l'inserimento
-		double guadagnoTotale = 0.0; //somma dei guadagni di tutte le pubblicazioni
 		int scelta; //operazione scelta del menu
 		
 		System.out.println("Benvenuto/a nel gestionale dell'edicola!");
@@ -55,15 +54,14 @@ public class PubblicazioneTest {
 				} else {
 					int indice = scegliIndice(pubblicazioni, inputNumeri);
 					Pubblicazione daModificare = pubblicazioni.get(indice);
-					daModificare.display();
 					
-					System.out.println("1 - Nome");
-					System.out.println("2 - Copie ricevute");
-					System.out.println("3 - Prezzo di copertina");
-					System.out.println("4 - Aggio");
-					System.out.println("5 - Copie vendute");
+					System.out.println("1 - Nome: " + daModificare.getNome());
+					System.out.println("2 - Copie ricevute: " + daModificare.getRicevute());
+					System.out.println("3 - Prezzo di copertina: " + daModificare.getPrezzo());
+					System.out.println("4 - Aggio: " + daModificare.getAggio() + "%");
+					System.out.println("5 - Copie vendute: " + daModificare.getVendute());
 					System.out.println("0 - Annulla");
-					System.out.print("Cosa vuoi modificare?");
+					System.out.print("Cosa vuoi modificare? ");
 					
 					switch(inputNumeri.nextInt()) {
 					case 1:
@@ -168,7 +166,7 @@ public static void riepilogo(ArrayList<Pubblicazione> pubblicazioni) {
 			System.out.println(p.getNome() + " ricevute " + p.getRicevute() + ", vendute " + p.getVendute() + ", da rendere " + p.getResi());
 			guadagnoTotale += p.getGuadagno(); //aggiorno il totale con il guadagno
 		}
-			System.out.println("Guadadno netto complessivo: " + Math.round(100*guadagnoTotale)/100.0+ " euro");
+			System.out.println("Guadagno netto complessivo: " + Math.round(100*guadagnoTotale)/100.0+ " euro");
 			
 	} 
 
